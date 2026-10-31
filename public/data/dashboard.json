@@ -1,0 +1,23 @@
+{
+  "salesToday": 4280000,
+  "transactions": 86,
+  "activeOrders": 9,
+  "occupiedTables": 7,
+  "totalTables": 18,
+  "sales7": [
+    { "day": "Sab", "total": 3150000 },
+    { "day": "Min", "total": 4620000 },
+    { "day": "Sen", "total": 2980000 },
+    { "day": "Sel", "total": 3240000 },
+    { "day": "Rab", "total": 3510000 },
+    { "day": "Kam", "total": 4500000 },
+    { "day": "Jum", "total": 4280000 }
+  ],
+  "topMenu": [
+    { "name": "Nasi Goreng Spesial", "qty": 142 },
+    { "name": "Es Teh Manis", "qty": 131 },
+    { "name": "Ayam Bakar Madu", "qty": 98 },
+    { "name": "Soto Ayam", "qty": 76 },
+    { "name": "Jus Alpukat", "qty": 54 }
+  ]
+}

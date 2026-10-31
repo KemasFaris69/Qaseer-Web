@@ -1,0 +1,20 @@
+[
+  { "id": 1, "number": "A1", "area": "Indoor", "capacity": 4, "status": "OCCUPIED" },
+  { "id": 2, "number": "A2", "area": "Indoor", "capacity": 4, "status": "AVAILABLE" },
+  { "id": 3, "number": "A3", "area": "Indoor", "capacity": 2, "status": "OCCUPIED" },
+  { "id": 4, "number": "A4", "area": "Indoor", "capacity": 2, "status": "NEEDS_CLEANING" },
+  { "id": 5, "number": "A5", "area": "Indoor", "capacity": 6, "status": "AVAILABLE" },
+  { "id": 6, "number": "A6", "area": "Indoor", "capacity": 4, "status": "RESERVED" },
+  { "id": 7, "number": "A7", "area": "Indoor", "capacity": 4, "status": "OCCUPIED" },
+  { "id": 8, "number": "A8", "area": "Indoor", "capacity": 2, "status": "AVAILABLE" },
+  { "id": 9, "number": "B1", "area": "Outdoor", "capacity": 4, "status": "OCCUPIED" },
+  { "id": 10, "number": "B2", "area": "Outdoor", "capacity": 4, "status": "AVAILABLE" },
+  { "id": 11, "number": "B3", "area": "Outdoor", "capacity": 6, "status": "OCCUPIED" },
+  { "id": 12, "number": "B4", "area": "Outdoor", "capacity": 2, "status": "AVAILABLE" },
+  { "id": 13, "number": "B5", "area": "Outdoor", "capacity": 4, "status": "NEEDS_CLEANING" },
+  { "id": 14, "number": "B6", "area": "Outdoor", "capacity": 4, "status": "AVAILABLE" },
+  { "id": 15, "number": "C1", "area": "Lantai 2", "capacity": 8, "status": "RESERVED" },
+  { "id": 16, "number": "C2", "area": "Lantai 2", "capacity": 6, "status": "OCCUPIED" },
+  { "id": 17, "number": "C3", "area": "Lantai 2", "capacity": 4, "status": "OCCUPIED" },
+  { "id": 18, "number": "C4", "area": "Lantai 2", "capacity": 4, "status": "AVAILABLE" }
+]

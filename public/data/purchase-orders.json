@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1, "code": "PO-2026-0142", "supplier": "CV Sumber Pangan", "date": "2026-10-24", "status": "SUBMITTED", "paymentTerm": "Tempo",
+    "items": [
+      { "name": "Ayam Fillet", "qty": 10000, "unit": "g", "price": 52 },
+      { "name": "Madu", "qty": 2000, "unit": "ml", "price": 115 }
+    ]
+  },
+  {
+    "id": 2, "code": "PO-2026-0139", "supplier": "Toko Sayur Segar", "date": "2026-10-23", "status": "SUBMITTED", "paymentTerm": "Tunai",
+    "items": [
+      { "name": "Alpukat", "qty": 5000, "unit": "g", "price": 38 },
+      { "name": "Pisang Kepok", "qty": 40, "unit": "pcs", "price": 1400 }
+    ]
+  },
+  {
+    "id": 3, "code": "PO-2026-0135", "supplier": "CV Sumber Pangan", "date": "2026-10-20", "status": "APPROVED", "paymentTerm": "Tempo",
+    "items": [
+      { "name": "Beras", "qty": 25000, "unit": "g", "price": 12 },
+      { "name": "Gula Pasir", "qty": 5000, "unit": "g", "price": 15 }
+    ]
+  },
+  {
+    "id": 4, "code": "PO-2026-0130", "supplier": "UD Minyak Jaya", "date": "2026-10-17", "status": "RECEIVED", "paymentTerm": "Tunai",
+    "items": [
+      { "name": "Minyak Goreng", "qty": 10000, "unit": "ml", "price": 17 }
+    ]
+  },
+  {
+    "id": 5, "code": "PO-2026-0128", "supplier": "Toko Sayur Segar", "date": "2026-10-15", "status": "REJECTED", "paymentTerm": "Tunai",
+    "items": [
+      { "name": "Telur", "qty": 120, "unit": "pcs", "price": 2300 }
+    ]
+  }
+]

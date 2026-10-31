@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Rina Wijaya", "email": "owner@qaseer.id", "password": "password123", "role": "Owner", "backoffice": true },
+  { "id": 2, "name": "Budi Santoso", "email": "gudang@qaseer.id", "password": "password123", "role": "Gudang", "backoffice": true },
+  { "id": 3, "name": "Sari Lestari", "email": "kasir@qaseer.id", "password": "password123", "role": "Kasir", "backoffice": false }
+]
