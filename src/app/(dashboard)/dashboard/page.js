@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import useFetch from '@/hooks/useFetch';
+import useUser from '@/hooks/useUser';
 import StatusBadge from '@/components/StatusBadge';
 import { Loading, ErrorState } from '@/components/StateView';
 import { rp, rpShort } from '@/lib/format';
@@ -11,8 +12,11 @@ export default function DashboardPage() {
   const summary = useFetch('/data/dashboard.json');
   const stock = useFetch('/data/ingredients.json');
   const po = useFetch('/data/purchase-orders.json');
+  const { can } = useUser();
 
-  const d = summary.data;
+  // Widget menyesuaikan izin: Gudang hanya melihat stok & PO, tanpa angka penjualan
+  const showSales = can('payment:read');
+  const d = showSales ? summary.data : null;
   const lowStock = (stock.data ?? []).filter((item) => getStockStatus(item) !== 'SAFE');
   const pendingPo = (po.data ?? []).filter((order) => order.status === 'SUBMITTED');
   const maxSales = d ? Math.max(...d.sales7.map((s) => s.total)) : 0;
@@ -26,8 +30,8 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {summary.loading && <Loading rows={2} />}
-      {summary.error && <ErrorState message={summary.error} onRetry={summary.retry} />}
+      {showSales && summary.loading && <Loading rows={2} />}
+      {showSales && summary.error && <ErrorState message={summary.error} onRetry={summary.retry} />}
       {d && (
         <>
           <section className="kpi-grid" aria-label="Ringkasan hari ini">
@@ -85,49 +89,53 @@ export default function DashboardPage() {
       )}
 
       <div className="grid-2">
-        <section className="card" aria-labelledby="stock-title">
-          <div className="card-head">
-            <h2 id="stock-title">Stok menipis</h2>
-            <Link href="/inventory">Lihat semua</Link>
-          </div>
-          {stock.loading && <Loading rows={3} />}
-          {stock.error && <ErrorState message={stock.error} onRetry={stock.retry} />}
-          {stock.data && (
-            <ul className="list">
-              {lowStock.map((item) => (
-                <li key={item.id}>
-                  <span>
-                    {item.name}
-                    <span className="muted small"> · sisa {item.stock.toLocaleString('id-ID')} {item.unit}</span>
-                  </span>
-                  <StatusBadge status={getStockStatus(item)} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {can('inventory:read') && (
+          <section className="card" aria-labelledby="stock-title">
+            <div className="card-head">
+              <h2 id="stock-title">Stok menipis</h2>
+              <Link href="/inventory">Lihat semua</Link>
+            </div>
+            {stock.loading && <Loading rows={3} />}
+            {stock.error && <ErrorState message={stock.error} onRetry={stock.retry} />}
+            {stock.data && (
+              <ul className="list">
+                {lowStock.map((item) => (
+                  <li key={item.id}>
+                    <span>
+                      {item.name}
+                      <span className="muted small"> · sisa {item.stock.toLocaleString('id-ID')} {item.unit}</span>
+                    </span>
+                    <StatusBadge status={getStockStatus(item)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
-        <section className="card" aria-labelledby="po-title">
-          <div className="card-head">
-            <h2 id="po-title">PO menunggu persetujuan</h2>
-            <Link href="/purchase-orders">Lihat semua</Link>
-          </div>
-          {po.loading && <Loading rows={2} />}
-          {po.error && <ErrorState message={po.error} onRetry={po.retry} />}
-          {po.data && (
-            <ul className="list">
-              {pendingPo.map((order) => (
-                <li key={order.id}>
-                  <span>
-                    {order.code}
-                    <span className="muted small"> · {order.supplier}</span>
-                  </span>
-                  <span className="strong">{rp(getPoTotal(order))}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {can('po:read') && (
+          <section className="card" aria-labelledby="po-title">
+            <div className="card-head">
+              <h2 id="po-title">PO menunggu persetujuan</h2>
+              <Link href="/purchase-orders">Lihat semua</Link>
+            </div>
+            {po.loading && <Loading rows={2} />}
+            {po.error && <ErrorState message={po.error} onRetry={po.retry} />}
+            {po.data && (
+              <ul className="list">
+                {pendingPo.map((order) => (
+                  <li key={order.id}>
+                    <span>
+                      {order.code}
+                      <span className="muted small"> · {order.supplier}</span>
+                    </span>
+                    <span className="strong">{rp(getPoTotal(order))}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
       </div>
     </>
   );

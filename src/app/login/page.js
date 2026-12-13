@@ -32,18 +32,29 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const res = await fetch('/data/users.json');
-      if (!res.ok) throw new Error();
-      const users = await res.json();
-      const user = users.find((u) => u.email === form.email && u.password === form.password);
+      const [usersRes, rolesRes] = await Promise.all([fetch('/data/users.json'), fetch('/data/roles.json')]);
+      if (!usersRes.ok || !rolesRes.ok) throw new Error();
+      const users = await usersRes.json();
+      const roles = await rolesRes.json();
+
+      const email = form.email.trim().toLowerCase();
+      const user = users.find((u) => u.email === email && u.password === form.password);
+      const permissions = roles.find((r) => r.name === user?.role)?.permissions ?? [];
 
       if (!user) {
         setMessage('Email atau password salah. Coba lagi.');
-      } else if (!user.backoffice) {
+      } else if (!user.isActive) {
+        setMessage('Akun kamu dinonaktifkan. Hubungi owner restoran.');
+      } else if (!permissions.includes('backoffice:access')) {
         setMessage('Akun Anda hanya dapat digunakan di aplikasi mobile Qaseer.');
       } else {
-        localStorage.setItem('qaseer_user', JSON.stringify({ name: user.name, role: user.role }));
-        router.push('/dashboard');
+        localStorage.setItem(
+          'qaseer_user',
+          JSON.stringify({ id: user.id, name: user.name, email: user.email, role: user.role, permissions })
+        );
+        // Kembali ke halaman yang tadi diminta, hanya path internal (cegah redirect ke situs lain)
+        const next = new URLSearchParams(window.location.search).get('next');
+        router.push(/^\/(?![/\\])/.test(next ?? '') ? next : '/dashboard');
       }
     } catch {
       setMessage('Tidak dapat terhubung ke server. Coba lagi.');
@@ -115,7 +126,10 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="muted small">Akun demo: owner@qaseer.id / password123</p>
+        <p className="muted small">
+          Akun demo (password: password123): owner@qaseer.id, manager@qaseer.id, gudang@qaseer.id,
+          akuntan@qaseer.id
+        </p>
       </section>
     </main>
   );

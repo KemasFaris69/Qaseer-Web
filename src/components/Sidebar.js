@@ -2,16 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-const NAV = [
-  { group: 'Operasional', links: [{ href: '/dashboard', label: 'Dashboard' }, { href: '/tables', label: 'Area & Meja' }] },
-  { group: 'Menu', links: [{ href: '/menu', label: 'Daftar Menu' }] },
-  { group: 'Gudang', links: [{ href: '/inventory', label: 'Bahan & Stok' }] },
-  { group: 'Purchasing', links: [{ href: '/purchase-orders', label: 'Purchase Order' }] },
-];
+import useUser from '@/hooks/useUser';
+import { NAV, findLink } from '@/constants/nav';
 
 export default function Sidebar({ open, onClose }) {
   const pathname = usePathname();
+  const { can } = useUser();
+  const activeHref = findLink(pathname)?.href;
+
+  // Menu tanpa izin disembunyikan; grup yang kosong ikut disembunyikan
+  const sections = NAV.map((section) => ({
+    ...section,
+    links: section.links.filter((link) => can(link.permission)),
+  })).filter((section) => section.links.length > 0);
 
   return (
     <>
@@ -21,12 +24,12 @@ export default function Sidebar({ open, onClose }) {
           Qaseer<span>.</span>
         </p>
         <nav aria-label="Menu utama">
-          {NAV.map((section) => (
+          {sections.map((section) => (
             <div key={section.group}>
               <p className="nav-title">{section.group}</p>
               <ul className="nav-list">
                 {section.links.map((link) => {
-                  const active = pathname.startsWith(link.href);
+                  const active = link.href === activeHref;
                   return (
                     <li key={link.href}>
                       <Link

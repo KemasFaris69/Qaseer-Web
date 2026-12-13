@@ -1,5 +1,10 @@
 [
-  { "id": 1, "name": "Rina Wijaya", "email": "owner@qaseer.id", "password": "password123", "role": "Owner", "backoffice": true },
-  { "id": 2, "name": "Budi Santoso", "email": "gudang@qaseer.id", "password": "password123", "role": "Gudang", "backoffice": true },
-  { "id": 3, "name": "Sari Lestari", "email": "kasir@qaseer.id", "password": "password123", "role": "Kasir", "backoffice": false }
+  { "id": 1, "name": "Rina Wijaya", "email": "owner@qaseer.id", "password": "password123", "role": "Owner", "isActive": true, "lastLogin": "2026-10-24T08:12:00" },
+  { "id": 2, "name": "Dimas Pratama", "email": "manager@qaseer.id", "password": "password123", "role": "Manager", "isActive": true, "lastLogin": "2026-10-24T07:55:00" },
+  { "id": 3, "name": "Budi Santoso", "email": "gudang@qaseer.id", "password": "password123", "role": "Gudang", "isActive": true, "lastLogin": "2026-10-23T16:40:00" },
+  { "id": 4, "name": "Maya Kusuma", "email": "akuntan@qaseer.id", "password": "password123", "role": "Akuntan", "isActive": true, "lastLogin": "2026-10-22T10:05:00" },
+  { "id": 5, "name": "Sari Lestari", "email": "kasir@qaseer.id", "password": "password123", "role": "Kasir", "isActive": true, "lastLogin": "2026-10-24T09:00:00" },
+  { "id": 6, "name": "Andi Saputra", "email": "pelayan@qaseer.id", "password": "password123", "role": "Pelayan", "isActive": true, "lastLogin": "2026-10-24T09:02:00" },
+  { "id": 7, "name": "Joko Purnomo", "email": "dapur@qaseer.id", "password": "password123", "role": "Dapur", "isActive": true, "lastLogin": "2026-10-24T08:58:00" },
+  { "id": 8, "name": "Tono Wibowo", "email": "tono@qaseer.id", "password": "password123", "role": "Pelayan", "isActive": false, "lastLogin": "2026-09-30T20:15:00" }
 ]
