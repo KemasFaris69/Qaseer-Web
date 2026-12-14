@@ -1,0 +1,14 @@
+[
+  { "id": 1, "ingredientId": 1, "date": "2026-10-20T09:15:00", "type": "PURCHASE", "qty": 25000, "balanceAfter": 31700, "reason": "PO-2026-0135", "user": "Budi Santoso" },
+  { "id": 2, "ingredientId": 1, "date": "2026-10-22T21:00:00", "type": "SALE", "qty": -9600, "balanceAfter": 22100, "reason": "Penjualan 22 Okt", "user": "Sistem" },
+  { "id": 3, "ingredientId": 1, "date": "2026-10-23T21:00:00", "type": "SALE", "qty": -8100, "balanceAfter": 14000, "reason": "Penjualan 23 Okt", "user": "Sistem" },
+  { "id": 4, "ingredientId": 1, "date": "2026-10-24T08:00:00", "type": "ADJUSTMENT_OUT", "qty": -1500, "balanceAfter": 12500, "reason": "Beras basah terkena bocor", "user": "Budi Santoso" },
+  { "id": 5, "ingredientId": 2, "date": "2026-10-21T10:00:00", "type": "PURCHASE", "qty": 8000, "balanceAfter": 9500, "reason": "PO-2026-0131", "user": "Budi Santoso" },
+  { "id": 6, "ingredientId": 2, "date": "2026-10-22T21:00:00", "type": "SALE", "qty": -4100, "balanceAfter": 5400, "reason": "Penjualan 22 Okt", "user": "Sistem" },
+  { "id": 7, "ingredientId": 2, "date": "2026-10-23T21:00:00", "type": "SALE", "qty": -3600, "balanceAfter": 1800, "reason": "Penjualan 23 Okt", "user": "Sistem" },
+  { "id": 8, "ingredientId": 4, "date": "2026-10-17T11:00:00", "type": "PURCHASE", "qty": 10000, "balanceAfter": 11200, "reason": "PO-2026-0130", "user": "Budi Santoso" },
+  { "id": 9, "ingredientId": 4, "date": "2026-10-23T21:00:00", "type": "SALE", "qty": -7200, "balanceAfter": 4000, "reason": "Penjualan 17-23 Okt", "user": "Sistem" },
+  { "id": 10, "ingredientId": 5, "date": "2026-10-23T21:00:00", "type": "SALE", "qty": -380, "balanceAfter": 0, "reason": "Penjualan 23 Okt", "user": "Sistem" },
+  { "id": 11, "ingredientId": 3, "date": "2026-10-19T08:30:00", "type": "ADJUSTMENT_OUT", "qty": -3, "balanceAfter": 57, "reason": "Telur pecah", "user": "Dimas Pratama" },
+  { "id": 12, "ingredientId": 3, "date": "2026-10-23T21:00:00", "type": "SALE", "qty": -12, "balanceAfter": 45, "reason": "Penjualan 23 Okt", "user": "Sistem" }
+]

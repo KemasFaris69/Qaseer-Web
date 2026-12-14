@@ -1,0 +1,38 @@
+{
+  "salesDaily": [
+    { "date": "2026-10-11", "total": 3420000, "cogs": 1128000, "transactions": 70 },
+    { "date": "2026-10-12", "total": 4810000, "cogs": 1590000, "transactions": 95 },
+    { "date": "2026-10-13", "total": 2870000, "cogs": 945000, "transactions": 58 },
+    { "date": "2026-10-14", "total": 3050000, "cogs": 1010000, "transactions": 63 },
+    { "date": "2026-10-15", "total": 3380000, "cogs": 1120000, "transactions": 69 },
+    { "date": "2026-10-16", "total": 4120000, "cogs": 1360000, "transactions": 82 },
+    { "date": "2026-10-17", "total": 4390000, "cogs": 1450000, "transactions": 88 },
+    { "date": "2026-10-18", "total": 3150000, "cogs": 1040000, "transactions": 64 },
+    { "date": "2026-10-19", "total": 4620000, "cogs": 1525000, "transactions": 93 },
+    { "date": "2026-10-20", "total": 2980000, "cogs": 985000, "transactions": 61 },
+    { "date": "2026-10-21", "total": 3240000, "cogs": 1070000, "transactions": 66 },
+    { "date": "2026-10-22", "total": 3510000, "cogs": 1160000, "transactions": 71 },
+    { "date": "2026-10-23", "total": 4500000, "cogs": 1485000, "transactions": 90 },
+    { "date": "2026-10-24", "total": 4280000, "cogs": 1410000, "transactions": 86 }
+  ],
+  "salesByMethod": [
+    { "method": "CASH", "total": 21840000 },
+    { "method": "QRIS", "total": 19260000 },
+    { "method": "CARD", "total": 6150000 },
+    { "method": "TRANSFER", "total": 3070000 }
+  ],
+  "salesByCategory": [
+    { "name": "Makanan", "total": 33480000 },
+    { "name": "Minuman", "total": 12260000 },
+    { "name": "Camilan", "total": 4580000 }
+  ],
+  "salesByMenu": [
+    { "name": "Nasi Goreng Spesial", "qty": 512, "total": 14336000 },
+    { "name": "Ayam Bakar Madu", "qty": 341, "total": 11935000 },
+    { "name": "Es Teh Manis", "qty": 618, "total": 4944000 },
+    { "name": "Soto Ayam", "qty": 262, "total": 7074000 },
+    { "name": "Jus Alpukat", "qty": 189, "total": 3402000 },
+    { "name": "Pisang Goreng", "qty": 305, "total": 4575000 },
+    { "name": "Kopi Susu", "qty": 260, "total": 3900000 }
+  ]
+}

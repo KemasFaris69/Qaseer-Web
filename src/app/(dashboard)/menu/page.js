@@ -3,22 +3,32 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import useFetch from '@/hooks/useFetch';
+import useUser from '@/hooks/useUser';
 import StatusBadge from '@/components/StatusBadge';
+import MenuForm from '@/components/MenuForm';
 import { Loading, ErrorState, EmptyState } from '@/components/StateView';
-import { rp, persen } from '@/lib/format';
-import { getHpp, getMargin } from '@/lib/calc';
-
-const CATEGORIES = ['Semua', 'Makanan', 'Minuman', 'Camilan'];
+import { rp } from '@/lib/format';
+import { getHpp } from '@/lib/calc';
 
 export default function MenuPage() {
-  const { data: menus, loading, error, retry } = useFetch('/data/menu.json');
+  const { data: menus, setData: setMenus, loading, error, retry } = useFetch('/data/menu.json');
+  const { data: categories } = useFetch('/data/categories.json');
+  const { can } = useUser();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('Semua');
+  const [showForm, setShowForm] = useState(false);
+  const [notice, setNotice] = useState('');
 
   const filtered = (menus ?? []).filter(
     (m) =>
       m.name.toLowerCase().includes(search.toLowerCase()) && (category === 'Semua' || m.category === category)
   );
+
+  const addMenu = (menu) => {
+    setMenus([...menus, menu]);
+    setShowForm(false);
+    setNotice(`${menu.name} ditambahkan. Lengkapi resepnya di halaman detail.`);
+  };
 
   return (
     <>
@@ -27,7 +37,23 @@ export default function MenuPage() {
           <h1>Menu</h1>
           <p className="muted">{menus ? `${menus.length} menu terdaftar` : 'Daftar menu dan harga jual'}</p>
         </div>
+        {can('menu:manage') && !showForm && (
+          <button type="button" className="btn btn-primary" onClick={() => setShowForm(true)}>
+            Tambah Menu
+          </button>
+        )}
       </div>
+
+      <p className="notice" role="status" aria-live="polite">
+        {notice}
+      </p>
+
+      {showForm && menus && categories && (
+        <section className="card" aria-labelledby="menu-form-title">
+          <h2 id="menu-form-title">Tambah menu</h2>
+          <MenuForm menus={menus} categories={categories} onSave={addMenu} onCancel={() => setShowForm(false)} />
+        </section>
+      )}
 
       <section className="card">
         <div className="toolbar">
@@ -43,10 +69,16 @@ export default function MenuPage() {
             />
           </div>
           <div className="field">
-            <label htmlFor="category">Kategori</label>
-            <select id="category" className="input" value={category} onChange={(e) => setCategory(e.target.value)}>
-              {CATEGORIES.map((c) => (
-                <option key={c}>{c}</option>
+            <label htmlFor="filter-category">Kategori</label>
+            <select
+              id="filter-category"
+              className="input"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option>Semua</option>
+              {(categories ?? []).map((c) => (
+                <option key={c.id}>{c.name}</option>
               ))}
             </select>
           </div>
@@ -69,7 +101,6 @@ export default function MenuPage() {
                   <th scope="col">Kategori</th>
                   <th scope="col" className="num">Harga</th>
                   <th scope="col" className="num">HPP</th>
-                  <th scope="col" className="num">Margin</th>
                   <th scope="col">Status</th>
                 </tr>
               </thead>
@@ -87,7 +118,6 @@ export default function MenuPage() {
                       <td>{m.category}</td>
                       <td className="num">{rp(m.price)}</td>
                       <td className="num">{m.recipe.length ? rp(hpp) : '-'}</td>
-                      <td className="num">{m.recipe.length ? persen(getMargin(m.price, hpp)) : '-'}</td>
                       <td>
                         <StatusBadge status={m.available ? 'AVAILABLE' : 'OUT'} />
                       </td>

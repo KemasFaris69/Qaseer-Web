@@ -2,17 +2,29 @@
 
 import { useState } from 'react';
 import useFetch from '@/hooks/useFetch';
+import useUser from '@/hooks/useUser';
 import StatusBadge from '@/components/StatusBadge';
+import PoForm from '@/components/PoForm';
 import { Loading, ErrorState, EmptyState } from '@/components/StateView';
-import { rp, tgl } from '@/lib/format';
+import { rp, tgl, tglJam } from '@/lib/format';
 import { getPoTotal } from '@/lib/calc';
+
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
 
 export default function PurchaseOrdersPage() {
   const { data: orders, setData: setOrders, loading, error, retry } = useFetch('/data/purchase-orders.json');
+  const { data: suppliers } = useFetch('/data/suppliers.json');
+  const { data: ingredients, setData: setIngredients } = useFetch('/data/ingredients.json');
+  const { data: movements, setData: setMovements } = useFetch('/data/stock-movements.json');
+  const { user, can } = useUser();
   const [status, setStatus] = useState('ALL');
   const [selectedId, setSelectedId] = useState(null);
   const [reason, setReason] = useState('');
   const [reasonError, setReasonError] = useState('');
+  const [photo, setPhoto] = useState(null);
+  const [photoError, setPhotoError] = useState('');
+  const [showForm, setShowForm] = useState(false);
   const [notice, setNotice] = useState('');
 
   const filtered = (orders ?? []).filter((o) => status === 'ALL' || o.status === status);
@@ -22,15 +34,16 @@ export default function PurchaseOrdersPage() {
     setSelectedId(id);
     setReason('');
     setReasonError('');
+    setPhoto(null);
+    setPhotoError('');
     setNotice('');
   };
 
-  // shortcut: perubahan status hanya di state (mock API), hilang saat reload; ganti ke POST API saat backend siap
-  const updateStatus = (newStatus) =>
-    setOrders(orders.map((o) => (o.id === selectedId ? { ...o, status: newStatus } : o)));
+  const updateSelected = (changes) =>
+    setOrders(orders.map((o) => (o.id === selectedId ? { ...o, ...changes } : o)));
 
   const approve = () => {
-    updateStatus('APPROVED');
+    updateSelected({ status: 'APPROVED', approvedBy: user.name });
     setNotice(`${selected.code} disetujui.`);
   };
 
@@ -40,10 +53,64 @@ export default function PurchaseOrdersPage() {
       setReasonError('Alasan wajib diisi saat menolak PO.');
       return;
     }
-    updateStatus('REJECTED');
+    updateSelected({ status: 'REJECTED', rejectReason: reason.trim() });
     setNotice(`${selected.code} ditolak.`);
     setReason('');
     setReasonError('');
+  };
+
+  // Barang diterima: stok bertambah dan harga bahan diganti harga beli terakhir
+  const receive = (e) => {
+    e.preventDefault();
+    if (!photo) {
+      setPhotoError('Foto surat jalan wajib diunggah.');
+      return;
+    }
+    if (ingredients && movements) {
+      const newMovements = [];
+      setIngredients(
+        ingredients.map((ingredient) => {
+          const item = selected.items.find((i) => i.name === ingredient.name);
+          if (!item) return ingredient;
+          const stock = ingredient.stock + item.qty;
+          newMovements.push({
+            id: Date.now() + newMovements.length,
+            ingredientId: ingredient.id,
+            date: new Date().toISOString(),
+            type: 'PURCHASE',
+            qty: item.qty,
+            balanceAfter: stock,
+            reason: selected.code,
+            user: user.name,
+          });
+          return { ...ingredient, stock, cost: item.price };
+        })
+      );
+      setMovements([...movements, ...newMovements]);
+    }
+    updateSelected({
+      status: 'RECEIVED',
+      receipt: { receivedBy: user.name, receivedAt: new Date().toISOString(), photoName: photo.name },
+    });
+    setNotice(`${selected.code} diterima. Stok bahan sudah bertambah.`);
+    setPhoto(null);
+  };
+
+  const handlePhoto = (e) => {
+    const file = e.target.files[0];
+    setPhoto(null);
+    setPhotoError('');
+    if (!file) return;
+    if (!IMAGE_TYPES.includes(file.type)) return setPhotoError('Format foto harus JPG, PNG, atau WebP.');
+    if (file.size > MAX_IMAGE_SIZE) return setPhotoError('Ukuran foto maksimal 2 MB.');
+    setPhoto(file);
+  };
+
+  const addOrder = (order) => {
+    setOrders([order, ...orders]);
+    setShowForm(false);
+    setSelectedId(order.id);
+    setNotice(`${order.code} diajukan dan menunggu persetujuan.`);
   };
 
   return (
@@ -53,11 +120,29 @@ export default function PurchaseOrdersPage() {
           <h1>Purchase Order</h1>
           <p className="muted">Pembelian bahan ke supplier</p>
         </div>
+        {can('po:create') && !showForm && (
+          <button type="button" className="btn btn-primary" onClick={() => setShowForm(true)}>
+            Buat PO
+          </button>
+        )}
       </div>
 
       <p className="notice" role="status" aria-live="polite">
         {notice}
       </p>
+
+      {showForm && orders && suppliers && ingredients && (
+        <section className="card" aria-labelledby="po-form-title">
+          <h2 id="po-form-title">Buat purchase order</h2>
+          <PoForm
+            orders={orders}
+            suppliers={suppliers}
+            ingredients={ingredients}
+            onSave={addOrder}
+            onCancel={() => setShowForm(false)}
+          />
+        </section>
+      )}
 
       <div className="grid-detail">
         <section className="card">
@@ -149,7 +234,15 @@ export default function PurchaseOrdersPage() {
                 <span>{rp(getPoTotal(selected))}</span>
               </p>
 
-              {selected.status === 'SUBMITTED' && (
+              {selected.rejectReason && <p className="alert">Alasan ditolak: {selected.rejectReason}</p>}
+              {selected.receipt && (
+                <p className="muted small">
+                  Diterima {selected.receipt.receivedBy}, {tglJam(selected.receipt.receivedAt)} · surat jalan:{' '}
+                  {selected.receipt.photoName}
+                </p>
+              )}
+
+              {selected.status === 'SUBMITTED' && can('po:approve') && (
                 <form onSubmit={reject} noValidate className="stack">
                   <div className="field">
                     <label htmlFor="reason">Alasan penolakan</label>
@@ -176,6 +269,37 @@ export default function PurchaseOrdersPage() {
                       Setujui
                     </button>
                   </div>
+                </form>
+              )}
+              {selected.status === 'SUBMITTED' && !can('po:approve') && (
+                <p className="muted small">Menunggu persetujuan Owner atau Manager.</p>
+              )}
+
+              {selected.status === 'APPROVED' && can('po:receive') && (
+                <form onSubmit={receive} noValidate className="stack">
+                  <div className="field">
+                    <label htmlFor="receipt-photo">Foto surat jalan</label>
+                    <input
+                      id="receipt-photo"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="input"
+                      onChange={handlePhoto}
+                      aria-invalid={!!photoError}
+                      aria-describedby={photoError ? 'receipt-photo-error' : 'receipt-photo-hint'}
+                    />
+                    <p id="receipt-photo-hint" className="muted small">
+                      JPG, PNG, atau WebP, maks. 2 MB
+                    </p>
+                    {photoError && (
+                      <p id="receipt-photo-error" className="field-error" role="alert">
+                        {photoError}
+                      </p>
+                    )}
+                  </div>
+                  <button type="submit" className="btn btn-primary">
+                    Terima Barang
+                  </button>
                 </form>
               )}
             </div>

@@ -3,59 +3,91 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validate({ email, password }) {
-  const errors = {};
-  if (!email) errors.email = 'Email wajib diisi.';
-  else if (!EMAIL_REGEX.test(email)) errors.email = 'Format email tidak valid.';
-  if (!password) errors.password = 'Password wajib diisi.';
-  else if (password.length < 8) errors.password = 'Password minimal 8 karakter.';
-  return errors;
-}
-
 export default function LoginPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ email: '', password: '' });
+
+  const [form, setForm] = useState({
+    email: '',
+    password: '',
+  });
+
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const validate = (values) => {
+    const errors = {};
+
+    if (!values.email.trim()) {
+      errors.email = 'Email wajib diisi.';
+    } else if (!values.email.includes('@')) {
+      errors.email = 'Email tidak valid.';
+    }
+
+    if (!values.password) {
+      errors.password = 'Password wajib diisi.';
+    }
+
+    return errors;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage('');
+
     const newErrors = validate(form);
     setErrors(newErrors);
+
     if (Object.keys(newErrors).length > 0) return;
 
     setLoading(true);
+
     try {
-      const [usersRes, rolesRes] = await Promise.all([fetch('/data/users.json'), fetch('/data/roles.json')]);
-      if (!usersRes.ok || !rolesRes.ok) throw new Error();
-      const users = await usersRes.json();
-      const roles = await rolesRes.json();
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: form.email.trim().toLowerCase(),
+            password: form.password,
+          }),
+        }
+      );
 
-      const email = form.email.trim().toLowerCase();
-      const user = users.find((u) => u.email === email && u.password === form.password);
-      const permissions = roles.find((r) => r.name === user?.role)?.permissions ?? [];
+      const result = await response.json();
 
-      if (!user) {
-        setMessage('Email atau password salah. Coba lagi.');
-      } else if (!user.isActive) {
-        setMessage('Akun kamu dinonaktifkan. Hubungi owner restoran.');
-      } else if (!permissions.includes('backoffice:access')) {
-        setMessage('Akun Anda hanya dapat digunakan di aplikasi mobile Qaseer.');
-      } else {
-        localStorage.setItem(
-          'qaseer_user',
-          JSON.stringify({ id: user.id, name: user.name, email: user.email, role: user.role, permissions })
-        );
-        // Kembali ke halaman yang tadi diminta, hanya path internal (cegah redirect ke situs lain)
-        const next = new URLSearchParams(window.location.search).get('next');
-        router.push(/^\/(?![/\\])/.test(next ?? '') ? next : '/dashboard');
+      if (!response.ok || !result.success) {
+        setMessage('Login gagal. Periksa email dan password.');
+        return;
       }
+
+      const { user, accessToken } = result.data;
+
+      if (!user || !accessToken) {
+        setMessage('Respons autentikasi tidak valid.');
+        return;
+      }
+
+      if (!user.permissions?.includes('backoffice:access')) {
+        setMessage('Akun Anda tidak memiliki akses Backoffice.');
+        return;
+      }
+
+      localStorage.setItem(
+        'qaseer_user',
+        JSON.stringify(user)
+      );
+
+      sessionStorage.setItem(
+        'qaseer_access_token',
+        accessToken
+      );
+
+      router.replace('/dashboard');
+
     } catch {
       setMessage('Tidak dapat terhubung ke server. Coba lagi.');
     } finally {
@@ -64,71 +96,137 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="center-page">
-      <section className="card login-card" aria-labelledby="login-title">
-        <p className="brand">
-          Qaseer<span>.</span>
+    <main
+      style={{
+        minHeight: '100vh',
+        display: 'grid',
+        placeItems: 'center',
+        padding: '24px',
+      }}
+    >
+      <section
+        className="card"
+        style={{
+          width: '100%',
+          maxWidth: '480px',
+          padding: '40px',
+        }}
+      >
+        <h1
+          style={{
+            fontSize: '36px',
+            fontWeight: 900,
+            marginBottom: '32px',
+          }}
+        >
+          Qaseer<span style={{ color: '#ff7a18' }}>.</span>
+        </h1>
+
+        <h2>Masuk ke Backoffice</h2>
+
+        <p className="muted">
+          Kelola menu, stok, dan pembelian restoran kamu.
         </p>
-        <div>
-          <h1 id="login-title">Masuk ke Backoffice</h1>
-          <p className="muted">Kelola menu, stok, dan pembelian restoran kamu.</p>
-        </div>
 
-        {message && (
-          <p className="alert" role="alert">
-            {message}
-          </p>
-        )}
-
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="field">
+        <form
+          onSubmit={handleSubmit}
+          style={{
+            display: 'grid',
+            gap: '18px',
+            marginTop: '24px',
+          }}
+        >
+          <div>
             <label htmlFor="email">Email</label>
+
             <input
               id="email"
-              name="email"
               type="email"
-              className="input"
               autoComplete="email"
               value={form.email}
-              onChange={handleChange}
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? 'email-error' : undefined}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  email: e.target.value,
+                })
+              }
+              style={{
+                width: '100%',
+                padding: '14px',
+                marginTop: '8px',
+                borderRadius: '12px',
+                border: '1px solid #ccc',
+              }}
             />
+
             {errors.email && (
-              <p id="email-error" className="field-error">
+              <p style={{ color: '#b91c1c' }}>
                 {errors.email}
               </p>
             )}
           </div>
 
-          <div className="field">
+          <div>
             <label htmlFor="password">Password</label>
+
             <input
               id="password"
-              name="password"
               type="password"
-              className="input"
               autoComplete="current-password"
               value={form.password}
-              onChange={handleChange}
-              aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? 'password-error' : undefined}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  password: e.target.value,
+                })
+              }
+              style={{
+                width: '100%',
+                padding: '14px',
+                marginTop: '8px',
+                borderRadius: '12px',
+                border: '1px solid #ccc',
+              }}
             />
+
             {errors.password && (
-              <p id="password-error" className="field-error">
+              <p style={{ color: '#b91c1c' }}>
                 {errors.password}
               </p>
             )}
           </div>
 
-          <button type="submit" className="btn btn-primary" disabled={loading}>
+          {message && (
+            <p role="alert" style={{ color: '#b91c1c' }}>
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            style={{
+              width: '100%',
+              padding: '14px',
+              borderRadius: '30px',
+              background: '#c44b00',
+              color: '#fff',
+              fontWeight: 700,
+              border: 'none',
+              cursor: loading ? 'wait' : 'pointer',
+            }}
+          >
             {loading ? 'Memproses...' : 'Masuk'}
           </button>
         </form>
 
-        <p className="muted small">
-          Akun demo (password: password123): owner@qaseer.id, manager@qaseer.id, gudang@qaseer.id,
-          akuntan@qaseer.id
+        <p
+          className="muted small"
+          style={{ marginTop: '24px' }}
+        >
+          Akun demo (password: password123):
+          owner@qaseer.id, manager@qaseer.id,
+          gudang@qaseer.id, akuntan@qaseer.id
         </p>
       </section>
     </main>

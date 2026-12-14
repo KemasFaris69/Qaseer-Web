@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Makanan", "sortOrder": 1 },
+  { "id": 2, "name": "Minuman", "sortOrder": 2 },
+  { "id": 3, "name": "Camilan", "sortOrder": 3 },
+  { "id": 4, "name": "Paket Hemat", "sortOrder": 4 }
+]

@@ -1,0 +1,12 @@
+[
+  { "id": 1, "code": "PAY-20261024-0042", "orderCode": "ORD-20261024-0079", "method": "CASH", "amount": 118800, "cashier": "Sari Lestari", "shiftId": 4, "createdAt": "2026-10-24T11:41:00" },
+  { "id": 2, "code": "PAY-20261024-0041", "orderCode": "ORD-20261024-0078", "method": "QRIS", "amount": 110000, "cashier": "Sari Lestari", "shiftId": 4, "createdAt": "2026-10-24T11:35:00" },
+  { "id": 3, "code": "PAY-20261024-0040", "orderCode": "ORD-20261024-0077", "method": "CARD", "amount": 235400, "cashier": "Sari Lestari", "shiftId": 4, "createdAt": "2026-10-24T11:20:00" },
+  { "id": 4, "code": "PAY-20261024-0039", "orderCode": "ORD-20261024-0075", "method": "CASH", "amount": 96800, "cashier": "Sari Lestari", "shiftId": 4, "createdAt": "2026-10-24T10:58:00" },
+  { "id": 5, "code": "PAY-20261024-0038", "orderCode": "ORD-20261024-0074", "method": "QRIS", "amount": 61600, "cashier": "Sari Lestari", "shiftId": 4, "createdAt": "2026-10-24T10:31:00" },
+  { "id": 6, "code": "PAY-20261024-0037", "orderCode": "ORD-20261024-0073", "method": "TRANSFER", "amount": 154000, "cashier": "Sari Lestari", "shiftId": 4, "createdAt": "2026-10-24T10:05:00" },
+  { "id": 7, "code": "PAY-20261023-0061", "orderCode": "ORD-20261023-0090", "method": "CASH", "amount": 233200, "cashier": "Rudi Hartono", "shiftId": 3, "createdAt": "2026-10-23T20:15:00" },
+  { "id": 8, "code": "PAY-20261023-0060", "orderCode": "ORD-20261023-0089", "method": "QRIS", "amount": 88000, "cashier": "Rudi Hartono", "shiftId": 3, "createdAt": "2026-10-23T19:50:00" },
+  { "id": 9, "code": "PAY-20261023-0059", "orderCode": "ORD-20261023-0088", "method": "CASH", "amount": 52800, "cashier": "Sari Lestari", "shiftId": 2, "createdAt": "2026-10-23T13:10:00" },
+  { "id": 10, "code": "PAY-20261023-0058", "orderCode": "ORD-20261023-0087", "method": "CARD", "amount": 143000, "cashier": "Sari Lestari", "shiftId": 2, "createdAt": "2026-10-23T12:25:00" }
+]

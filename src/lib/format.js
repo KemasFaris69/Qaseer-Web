@@ -8,5 +8,15 @@ export const rpShort = (value) => `Rp ${(value / 1_000_000).toFixed(1).replace('
 export const tgl = (isoDate) =>
   new Date(isoDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
-// 65,8%
-export const persen = (value) => `${value.toFixed(1).replace('.', ',')}%`;
+// 24 Okt 2026, 14.30
+export const tglJam = (isoDate) =>
+  new Date(isoDate).toLocaleString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+// 12.500
+export const angka = (value) => value.toLocaleString('id-ID');
