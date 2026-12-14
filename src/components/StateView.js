@@ -1,4 +1,6 @@
-// Tampilan loading, error, dan kosong yang dipakai ulang di semua halaman.
+import Link from 'next/link';
+
+// Tampilan loading, error, kosong, dan akses ditolak yang dipakai ulang di semua halaman.
 
 export function Loading({ rows = 4 }) {
   return (
@@ -29,5 +31,17 @@ export function EmptyState({ title, children }) {
       <p className="state-title">{title}</p>
       {children}
     </div>
+  );
+}
+
+export function Forbidden() {
+  return (
+    <section className="card state-box">
+      <h1>Akses ditolak</h1>
+      <p className="muted">Peran kamu tidak memiliki izin untuk membuka halaman ini.</p>
+      <Link href="/dashboard" className="btn btn-primary">
+        Kembali ke Dashboard
+      </Link>
+    </section>
   );
 }

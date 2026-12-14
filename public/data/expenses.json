@@ -1,0 +1,8 @@
+[
+  { "id": 6, "date": "2026-10-24", "category": "Utilitas", "amount": 120000, "notes": "Air galon 6 buah" },
+  { "id": 5, "date": "2026-10-22", "category": "Lain-lain", "amount": 650000, "notes": "Perbaikan kompor" },
+  { "id": 4, "date": "2026-10-18", "category": "Operasional", "amount": 300000, "notes": "Alat kebersihan" },
+  { "id": 3, "date": "2026-10-15", "category": "Gaji Harian", "amount": 2400000, "notes": "Gaji harian 4 staf, minggu ke-2" },
+  { "id": 2, "date": "2026-10-10", "category": "Utilitas", "amount": 450000, "notes": "Isi ulang gas 3 tabung" },
+  { "id": 1, "date": "2026-10-05", "category": "Utilitas", "amount": 1250000, "notes": "Token listrik" }
+]

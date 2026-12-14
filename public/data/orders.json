@@ -1,0 +1,61 @@
+[
+  {
+    "id": 1, "code": "ORD-20261024-0081", "type": "DINE_IN", "table": "A1", "customer": "", "pax": 3, "status": "ACTIVE",
+    "waiter": "Andi Saputra", "createdAt": "2026-10-24T12:05:00",
+    "items": [
+      { "id": 1, "name": "Nasi Goreng Spesial", "qty": 2, "price": 28000, "status": "SERVED", "note": "" },
+      { "id": 2, "name": "Ayam Bakar Madu", "qty": 1, "price": 35000, "status": "COOKING", "note": "Sambal dipisah" },
+      { "id": 3, "name": "Es Teh Manis", "qty": 3, "price": 8000, "status": "READY", "note": "" }
+    ]
+  },
+  {
+    "id": 2, "code": "ORD-20261024-0080", "type": "DINE_IN", "table": "B3", "customer": "", "pax": 5, "status": "ACTIVE",
+    "waiter": "Andi Saputra", "createdAt": "2026-10-24T11:52:00",
+    "items": [
+      { "id": 1, "name": "Soto Ayam", "qty": 3, "price": 27000, "status": "QUEUED", "note": "" },
+      { "id": 2, "name": "Jus Alpukat", "qty": 2, "price": 18000, "status": "QUEUED", "note": "Tanpa susu" },
+      { "id": 3, "name": "Pisang Goreng", "qty": 1, "price": 15000, "status": "READY", "note": "" }
+    ]
+  },
+  {
+    "id": 3, "code": "ORD-20261024-0079", "type": "TAKEAWAY", "table": "", "customer": "Pak Hendra", "pax": 1, "status": "PAID",
+    "waiter": "Sari Lestari", "createdAt": "2026-10-24T11:30:00",
+    "items": [
+      { "id": 1, "name": "Nasi Goreng Spesial", "qty": 3, "price": 28000, "status": "SERVED", "note": "Pedas" },
+      { "id": 2, "name": "Es Teh Manis", "qty": 3, "price": 8000, "status": "SERVED", "note": "" }
+    ]
+  },
+  {
+    "id": 4, "code": "ORD-20261024-0078", "type": "DINE_IN", "table": "A3", "customer": "", "pax": 2, "status": "PAID",
+    "waiter": "Andi Saputra", "createdAt": "2026-10-24T11:10:00",
+    "items": [
+      { "id": 1, "name": "Ayam Bakar Madu", "qty": 2, "price": 35000, "status": "SERVED", "note": "" },
+      { "id": 2, "name": "Kopi Susu", "qty": 2, "price": 15000, "status": "SERVED", "note": "" },
+      { "id": 3, "name": "Pisang Goreng", "qty": 1, "price": 15000, "status": "VOID", "note": "Pelanggan batal" }
+    ]
+  },
+  {
+    "id": 5, "code": "ORD-20261024-0077", "type": "DINE_IN", "table": "C2", "customer": "", "pax": 6, "status": "PAID",
+    "waiter": "Tono Wibowo", "createdAt": "2026-10-24T10:45:00",
+    "items": [
+      { "id": 1, "name": "Nasi Goreng Spesial", "qty": 4, "price": 28000, "status": "SERVED", "note": "" },
+      { "id": 2, "name": "Soto Ayam", "qty": 2, "price": 27000, "status": "SERVED", "note": "" },
+      { "id": 3, "name": "Es Teh Manis", "qty": 6, "price": 8000, "status": "SERVED", "note": "" }
+    ]
+  },
+  {
+    "id": 6, "code": "ORD-20261024-0076", "type": "TAKEAWAY", "table": "", "customer": "Bu Ratna", "pax": 1, "status": "CANCELLED",
+    "waiter": "Sari Lestari", "createdAt": "2026-10-24T10:20:00",
+    "items": [
+      { "id": 1, "name": "Mie Goreng Jawa", "qty": 2, "price": 25000, "status": "VOID", "note": "Menu habis" }
+    ]
+  },
+  {
+    "id": 7, "code": "ORD-20261023-0090", "type": "DINE_IN", "table": "B1", "customer": "", "pax": 4, "status": "PAID",
+    "waiter": "Andi Saputra", "createdAt": "2026-10-23T19:40:00",
+    "items": [
+      { "id": 1, "name": "Ayam Bakar Madu", "qty": 4, "price": 35000, "status": "SERVED", "note": "" },
+      { "id": 2, "name": "Jus Alpukat", "qty": 4, "price": 18000, "status": "SERVED", "note": "" }
+    ]
+  }
+]

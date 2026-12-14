@@ -1,0 +1,11 @@
+{
+  "outletName": "Warung Rasa Nusantara",
+  "address": "Jl. Telekomunikasi No. 1, Bojongsoang, Kab. Bandung",
+  "phone": "0227564108",
+  "lat": -6.9733,
+  "lng": 107.6303,
+  "taxPercent": 10,
+  "servicePercent": 0,
+  "paymentMethods": { "CASH": true, "QRIS": true, "CARD": true, "TRANSFER": false },
+  "kitchenWaitMinutes": 15
+}

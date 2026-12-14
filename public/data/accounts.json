@@ -1,0 +1,15 @@
+[
+  { "id": 1, "code": "1101", "name": "Kas", "type": "ASSET", "isSystem": true, "used": true },
+  { "id": 2, "code": "1102", "name": "Kas Non-Tunai (QRIS, kartu, transfer)", "type": "ASSET", "isSystem": true, "used": true },
+  { "id": 3, "code": "1201", "name": "Persediaan Bahan", "type": "ASSET", "isSystem": true, "used": true },
+  { "id": 4, "code": "2101", "name": "Utang Usaha", "type": "LIABILITY", "isSystem": true, "used": true },
+  { "id": 5, "code": "2102", "name": "Utang Pajak Restoran", "type": "LIABILITY", "isSystem": true, "used": true },
+  { "id": 6, "code": "3101", "name": "Modal Pemilik", "type": "EQUITY", "isSystem": true, "used": false },
+  { "id": 7, "code": "4101", "name": "Pendapatan Penjualan", "type": "REVENUE", "isSystem": true, "used": true },
+  { "id": 8, "code": "4102", "name": "Pendapatan Service Charge", "type": "REVENUE", "isSystem": true, "used": false },
+  { "id": 9, "code": "5101", "name": "Harga Pokok Penjualan", "type": "COGS", "isSystem": true, "used": true },
+  { "id": 10, "code": "6101", "name": "Beban Operasional Umum", "type": "EXPENSE", "isSystem": true, "used": true },
+  { "id": 11, "code": "6102", "name": "Beban Utilitas (listrik, air, gas)", "type": "EXPENSE", "isSystem": true, "used": true },
+  { "id": 12, "code": "6103", "name": "Beban Gaji Harian", "type": "EXPENSE", "isSystem": true, "used": true },
+  { "id": 14, "code": "6105", "name": "Beban Lain-lain", "type": "EXPENSE", "isSystem": true, "used": true }
+]

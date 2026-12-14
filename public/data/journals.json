@@ -1,0 +1,38 @@
+[
+  {
+    "id": 6, "date": "2026-10-24", "description": "Penjualan ORD-20261024-0079 (tunai)", "source": "SALE", "createdBy": "Sistem",
+    "lines": [
+      { "account": "1101", "debit": 118800, "credit": 0 },
+      { "account": "4101", "debit": 0, "credit": 108000 },
+      { "account": "2102", "debit": 0, "credit": 10800 }
+    ]
+  },
+  {
+    "id": 5, "date": "2026-10-24", "description": "HPP ORD-20261024-0079", "source": "SALE", "createdBy": "Sistem",
+    "lines": [
+      { "account": "5101", "debit": 25320, "credit": 0 },
+      { "account": "1201", "debit": 0, "credit": 25320 }
+    ]
+  },
+  {
+    "id": 3, "date": "2026-10-22", "description": "Pengeluaran: Perbaikan kompor", "source": "EXPENSE", "createdBy": "Maya Kusuma",
+    "lines": [
+      { "account": "6105", "debit": 650000, "credit": 0 },
+      { "account": "1101", "debit": 0, "credit": 650000 }
+    ]
+  },
+  {
+    "id": 2, "date": "2026-10-17", "description": "Penerimaan PO-2026-0130 (tunai)", "source": "PURCHASE", "createdBy": "Budi Santoso",
+    "lines": [
+      { "account": "1201", "debit": 170000, "credit": 0 },
+      { "account": "1101", "debit": 0, "credit": 170000 }
+    ]
+  },
+  {
+    "id": 1, "date": "2026-10-01", "description": "Setoran modal awal bulan", "source": "MANUAL", "createdBy": "Rina Wijaya",
+    "lines": [
+      { "account": "1101", "debit": 5000000, "credit": 0 },
+      { "account": "3101", "debit": 0, "credit": 5000000 }
+    ]
+  }
+]

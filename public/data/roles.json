@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1, "name": "Owner", "description": "Akses penuh, kelola user dan izin", "isSystem": true,
+    "permissions": [
+      "backoffice:access", "dashboard:read", "user:read", "user:manage", "role:read", "role:manage",
+      "menu:read", "menu:manage", "menu:availability", "table:read", "table:manage", "table:operate",
+      "order:read", "order:create", "order:update", "order:void", "kitchen:operate",
+      "payment:read", "payment:create", "shift:manage",
+      "inventory:read", "inventory:manage", "inventory:adjust", "supplier:read", "supplier:manage", "po:read", "po:create", "po:approve", "po:receive",
+      "finance:read", "expense:create", "account:manage",
+      "report:read", "settings:read", "settings:manage"
+    ]
+  },
+  {
+    "id": 2, "name": "Manager", "description": "Operasional, master data, persetujuan PO", "isSystem": true,
+    "permissions": [
+      "backoffice:access", "dashboard:read", "user:read",
+      "menu:read", "menu:manage", "menu:availability", "table:read", "table:manage", "table:operate",
+      "order:read", "order:create", "order:update", "order:void", "payment:read",
+      "inventory:read", "inventory:manage", "inventory:adjust", "supplier:read", "supplier:manage", "po:read", "po:create", "po:approve", "po:receive",
+      "finance:read", "expense:create", "report:read", "settings:read"
+    ]
+  },
+  {
+    "id": 3, "name": "Gudang", "description": "Bahan, stok, supplier, PO", "isSystem": true,
+    "permissions": [
+      "backoffice:access", "dashboard:read", "menu:read",
+      "inventory:read", "inventory:manage", "inventory:adjust", "supplier:read", "supplier:manage", "po:read", "po:create", "po:receive"
+    ]
+  },
+  {
+    "id": 4, "name": "Akuntan", "description": "Keuangan, jurnal, pengeluaran, laporan", "isSystem": true,
+    "permissions": [
+      "backoffice:access", "dashboard:read", "order:read", "payment:read",
+      "inventory:read", "supplier:read", "po:read",
+      "finance:read", "expense:create", "account:manage", "report:read"
+    ]
+  },
+  {
+    "id": 5, "name": "Kasir", "description": "Pembayaran dan shift (mobile)", "isSystem": true,
+    "permissions": ["menu:read", "table:read", "table:operate", "order:read", "order:create", "payment:read", "payment:create", "shift:manage"]
+  },
+  {
+    "id": 6, "name": "Pelayan", "description": "Meja dan pesanan (mobile)", "isSystem": true,
+    "permissions": ["menu:read", "table:read", "table:operate", "order:read", "order:create", "order:update"]
+  },
+  {
+    "id": 7, "name": "Dapur", "description": "Kitchen Display (tablet)", "isSystem": true,
+    "permissions": ["kitchen:operate", "menu:availability"]
+  }
+]

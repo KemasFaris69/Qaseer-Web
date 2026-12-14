@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "CV Sumber Pangan", "contact": "Hadi Susanto", "phone": "081234567801", "email": "order@sumberpangan.co.id", "address": "Jl. Soekarno-Hatta No. 120, Bandung", "lat": -6.9396, "lng": 107.6253, "notes": "Beras, gula, ayam. Tempo 14 hari." },
+  { "id": 2, "name": "Toko Sayur Segar", "contact": "Ibu Wati", "phone": "081234567802", "email": "", "address": "Pasar Kosambi Blok B-12, Bandung", "lat": -6.9196, "lng": 107.6213, "notes": "Buah dan sayur, kirim pagi." },
+  { "id": 3, "name": "UD Minyak Jaya", "contact": "Pak Asep", "phone": "081234567803", "email": "minyakjaya@gmail.com", "address": "Jl. Kiaracondong No. 45, Bandung", "lat": -6.9257, "lng": 107.6436, "notes": "" },
+  { "id": 4, "name": "Peternakan Telur Berkah", "contact": "Pak Ujang", "phone": "081234567804", "email": "", "address": "Jl. Raya Bojongsoang No. 8, Kab. Bandung", "lat": -6.9768, "lng": 107.6331, "notes": "Telur ayam negeri, minimal 5 kg." }
+]

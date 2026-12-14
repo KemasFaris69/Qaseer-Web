@@ -1,12 +1,12 @@
 [
-  { "id": 1, "sku": "BHN-001", "name": "Beras", "unit": "g", "stock": 12500, "minStock": 5000, "avgCost": 13 },
-  { "id": 2, "sku": "BHN-002", "name": "Ayam Fillet", "unit": "g", "stock": 1800, "minStock": 3000, "avgCost": 55 },
-  { "id": 3, "sku": "BHN-003", "name": "Telur", "unit": "pcs", "stock": 45, "minStock": 30, "avgCost": 2200 },
-  { "id": 4, "sku": "BHN-004", "name": "Minyak Goreng", "unit": "ml", "stock": 4000, "minStock": 2000, "avgCost": 18 },
-  { "id": 5, "sku": "BHN-005", "name": "Madu", "unit": "ml", "stock": 0, "minStock": 500, "avgCost": 120 },
-  { "id": 6, "sku": "BHN-006", "name": "Teh Melati", "unit": "g", "stock": 800, "minStock": 200, "avgCost": 80 },
-  { "id": 7, "sku": "BHN-007", "name": "Gula Pasir", "unit": "g", "stock": 1500, "minStock": 2000, "avgCost": 16 },
-  { "id": 8, "sku": "BHN-008", "name": "Alpukat", "unit": "g", "stock": 3000, "minStock": 1000, "avgCost": 40 },
-  { "id": 9, "sku": "BHN-009", "name": "Mie Telur", "unit": "g", "stock": 0, "minStock": 1000, "avgCost": 30 },
-  { "id": 10, "sku": "BHN-010", "name": "Tepung Terigu", "unit": "g", "stock": 2500, "minStock": 1000, "avgCost": 14 }
+  { "id": 1, "sku": "BHN-001", "name": "Beras", "unit": "g", "stock": 12500, "minStock": 5000, "cost": 13 },
+  { "id": 2, "sku": "BHN-002", "name": "Ayam Fillet", "unit": "g", "stock": 1800, "minStock": 3000, "cost": 55 },
+  { "id": 3, "sku": "BHN-003", "name": "Telur", "unit": "pcs", "stock": 45, "minStock": 30, "cost": 2200 },
+  { "id": 4, "sku": "BHN-004", "name": "Minyak Goreng", "unit": "ml", "stock": 4000, "minStock": 2000, "cost": 18 },
+  { "id": 5, "sku": "BHN-005", "name": "Madu", "unit": "ml", "stock": 0, "minStock": 500, "cost": 120 },
+  { "id": 6, "sku": "BHN-006", "name": "Teh Melati", "unit": "g", "stock": 800, "minStock": 200, "cost": 80 },
+  { "id": 7, "sku": "BHN-007", "name": "Gula Pasir", "unit": "g", "stock": 1500, "minStock": 2000, "cost": 16 },
+  { "id": 8, "sku": "BHN-008", "name": "Alpukat", "unit": "g", "stock": 3000, "minStock": 1000, "cost": 40 },
+  { "id": 9, "sku": "BHN-009", "name": "Mie Telur", "unit": "g", "stock": 0, "minStock": 1000, "cost": 30 },
+  { "id": 10, "sku": "BHN-010", "name": "Tepung Terigu", "unit": "g", "stock": 2500, "minStock": 1000, "cost": 14 }
 ]
