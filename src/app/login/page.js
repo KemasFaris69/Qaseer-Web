@@ -3,6 +3,60 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+
+const ROLE_PERMISSIONS = {
+  owner: [
+    'backoffice:access',
+    'dashboard:read',
+    'order:read',
+    'payment:read',
+    'table:read',
+    'menu:read',
+    'menu:manage',
+    'inventory:read',
+    'supplier:read',
+    'po:read',
+    'po:approve',
+    'finance:read',
+    'account:manage',
+    'report:read',
+    'user:read',
+    'role:read',
+    'settings:read',
+  ],
+  manager: [
+    'backoffice:access',
+    'dashboard:read',
+    'order:read',
+    'payment:read',
+    'table:read',
+    'menu:read',
+    'menu:manage',
+    'inventory:read',
+    'supplier:read',
+    'po:read',
+    'report:read',
+  ],
+  gudang: [
+    'backoffice:access',
+    'dashboard:read',
+    'inventory:read',
+    'supplier:read',
+    'po:read',
+  ],
+  akuntan: [
+    'backoffice:access',
+    'dashboard:read',
+    'payment:read',
+    'po:read',
+    'finance:read',
+    'account:manage',
+    'report:read',
+  ],
+};
+
 export default function LoginPage() {
   const router = useRouter();
 
@@ -16,19 +70,19 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   const validate = (values) => {
-    const errors = {};
+    const nextErrors = {};
 
     if (!values.email.trim()) {
-      errors.email = 'Email wajib diisi.';
+      nextErrors.email = 'Email wajib diisi.';
     } else if (!values.email.includes('@')) {
-      errors.email = 'Email tidak valid.';
+      nextErrors.email = 'Email tidak valid.';
     }
 
     if (!values.password) {
-      errors.password = 'Password wajib diisi.';
+      nextErrors.password = 'Password wajib diisi.';
     }
 
-    return errors;
+    return nextErrors;
   };
 
   const handleSubmit = async (e) => {
@@ -43,51 +97,56 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email: form.email.trim().toLowerCase(),
-            password: form.password,
-          }),
-        }
-      );
+      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: form.email.trim().toLowerCase(),
+          password: form.password,
+        }),
+      });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
-      if (!response.ok || !result.success) {
-        setMessage('Login gagal. Periksa email dan password.');
+      if (!response.ok) {
+        setMessage(result.message || 'Login gagal. Periksa email dan password.');
         return;
       }
 
-      const { user, accessToken } = result.data;
+      const rawUser = result.user ?? result.data?.user;
+      const accessToken = result.token ?? result.data?.accessToken;
 
-      if (!user || !accessToken) {
+      if (!rawUser || !accessToken) {
         setMessage('Respons autentikasi tidak valid.');
         return;
       }
 
-      if (!user.permissions?.includes('backoffice:access')) {
+      const normalizedUser = {
+        ...rawUser,
+        permissions:
+          Array.isArray(rawUser.permissions) && rawUser.permissions.length > 0
+            ? rawUser.permissions
+            : ROLE_PERMISSIONS[String(rawUser.role || '').toLowerCase()] || [],
+      };
+
+      if (!normalizedUser.permissions.includes('backoffice:access')) {
         setMessage('Akun Anda tidak memiliki akses Backoffice.');
         return;
       }
 
-      localStorage.setItem(
-        'qaseer_user',
-        JSON.stringify(user)
-      );
+      localStorage.setItem('qaseer_user', JSON.stringify(normalizedUser));
+      sessionStorage.setItem('qaseer_access_token', accessToken);
 
-      sessionStorage.setItem(
-        'qaseer_access_token',
-        accessToken
-      );
+      const nextParam =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('next')
+          : null;
+      const targetPath =
+        nextParam && nextParam.startsWith('/') ? nextParam : '/dashboard';
 
-      router.replace('/dashboard');
-
+      router.replace(targetPath);
     } catch {
       setMessage('Tidak dapat terhubung ke server. Coba lagi.');
     } finally {
@@ -160,9 +219,7 @@ export default function LoginPage() {
             />
 
             {errors.email && (
-              <p style={{ color: '#b91c1c' }}>
-                {errors.email}
-              </p>
+              <p style={{ color: '#b91c1c' }}>{errors.email}</p>
             )}
           </div>
 
@@ -190,9 +247,7 @@ export default function LoginPage() {
             />
 
             {errors.password && (
-              <p style={{ color: '#b91c1c' }}>
-                {errors.password}
-              </p>
+              <p style={{ color: '#b91c1c' }}>{errors.password}</p>
             )}
           </div>
 
@@ -220,13 +275,9 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p
-          className="muted small"
-          style={{ marginTop: '24px' }}
-        >
-          Akun demo (password: password123):
-          owner@qaseer.id, manager@qaseer.id,
-          gudang@qaseer.id, akuntan@qaseer.id
+        <p className="muted small" style={{ marginTop: '24px' }}>
+          Akun demo (password: password123): owner@qaseer.id,
+          manager@qaseer.id, gudang@qaseer.id, akuntan@qaseer.id
         </p>
       </section>
     </main>
